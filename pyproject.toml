@@ -1,0 +1,45 @@
+[project]
+name = "rag-against-the-machine"
+version = "1.0.0"
+description = "Retrieval-Augmented Generation over the vLLM codebase (42 project)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fire>=0.6.0",
+    "tqdm>=4.66.0",
+    "pydantic>=2.6.0",
+    "bm25s>=0.2.0",
+    "PyStemmer>=2.2.0",
+    "langchain-text-splitters>=0.3.0",
+    "torch>=2.2.0",
+    "transformers>=4.51.0",
+    "accelerate>=0.30.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "flake8>=7.0.0",
+    "mypy>=1.10.0",
+    "pytest>=8.0.0",
+    "types-tqdm",
+    "httpx>=0.27.0",
+]
+
+# CPU-only PyTorch: the CUDA build from PyPI weighs several GB,
+# the CPU wheel is ~200 MB and the campus machines have no GPU anyway.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.mypy]
+python_version = "3.10"
+exclude = ["data/", "\\.venv/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
